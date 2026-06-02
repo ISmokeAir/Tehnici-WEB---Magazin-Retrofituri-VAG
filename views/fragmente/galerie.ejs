@@ -1,0 +1,34 @@
+<section class="sectiune-galerie">
+    <h2>Galeria noastră</h2>
+    <p class="galerie-subtitlu">Proiecte de retrofit realizate de echipa noastră</p>
+
+    <% if (imaginiGalerie && imaginiGalerie.length > 0) { %>
+    <div class="galerie-grid">
+        <% imaginiGalerie.forEach(function(img, idx) { %>
+        <figure class="galerie-figura">
+            <picture>
+                <source media="(min-width: 1024px)"
+                        srcset="<%= caleGalerie %>/<%= img.fisier_imagine %>">
+                <source media="(min-width: 768px)"
+                        srcset="<%= caleGalerie %>/medium/<%= img.fisier_imagine %>">
+                <img src="<%= caleGalerie %>/small/<%= img.fisier_imagine %>"
+                     alt="<%= img.continut_alternativ %>"
+                     title="<%= img.descriere_poza %>"
+                     loading="lazy">
+            </picture>
+            <figcaption>
+                <%= img.nume_poza %>
+                <% if (img.atribuire) { %>
+                <span class="atribuire">
+                    Foto: <%= img.atribuire.autor %>
+                    (<%= img.atribuire.licenta %>)
+                </span>
+                <% } %>
+            </figcaption>
+        </figure>
+        <% }); %>
+    </div>
+    <% } else { %>
+    <p class="galerie-gol">Nu există imagini disponibile pentru ziua de astăzi.</p>
+    <% } %>
+</section>

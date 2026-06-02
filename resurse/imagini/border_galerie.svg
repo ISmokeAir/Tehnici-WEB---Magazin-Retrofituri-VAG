@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="90" height="90" viewBox="0 0 90 90">
+  <!-- Colturi: dark (#1e272e) cu cerc highlight (#0fbcf9) -->
+  <rect x="0"  y="0"  width="30" height="30" fill="#1e272e"/>
+  <rect x="60" y="0"  width="30" height="30" fill="#1e272e"/>
+  <rect x="0"  y="60" width="30" height="30" fill="#1e272e"/>
+  <rect x="60" y="60" width="30" height="30" fill="#1e272e"/>
+
+  <circle cx="15" cy="15" r="9" fill="#0fbcf9"/>
+  <circle cx="75" cy="15" r="9" fill="#0fbcf9"/>
+  <circle cx="15" cy="75" r="9" fill="#0fbcf9"/>
+  <circle cx="75" cy="75" r="9" fill="#0fbcf9"/>
+
+  <circle cx="15" cy="15" r="4" fill="#1e272e"/>
+  <circle cx="75" cy="15" r="4" fill="#1e272e"/>
+  <circle cx="15" cy="75" r="4" fill="#1e272e"/>
+  <circle cx="75" cy="75" r="4" fill="#1e272e"/>
+
+  <!-- Laturi: accent (#ff3f34) cu linie highlight -->
+  <rect x="30" y="0"  width="30" height="30" fill="#ff3f34"/>
+  <rect x="30" y="60" width="30" height="30" fill="#ff3f34"/>
+  <rect x="0"  y="30" width="30" height="30" fill="#ff3f34"/>
+  <rect x="60" y="30" width="30" height="30" fill="#ff3f34"/>
+
+  <!-- Detaliu linii pe laturi -->
+  <line x1="30" y1="15" x2="60" y2="15" stroke="#1e272e" stroke-width="3" stroke-linecap="round"/>
+  <line x1="30" y1="75" x2="60" y2="75" stroke="#1e272e" stroke-width="3" stroke-linecap="round"/>
+  <line x1="15" y1="30" x2="15" y2="60" stroke="#1e272e" stroke-width="3" stroke-linecap="round"/>
+  <line x1="75" y1="30" x2="75" y2="60" stroke="#1e272e" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- Centrul: transparent (zona de continut) -->
+  <rect x="30" y="30" width="30" height="30" fill="transparent"/>
+</svg>

@@ -1,0 +1,82 @@
+// GENERAT AUTOMAT de server — N imagini: 7, durata: 21s
+// Nu editati manual — va fi suprascris la urmatoarea cerere catre /galerie-animata
+
+$durata-totala: 21s;
+
+// Containerul exterior cu border-image
+.galerie-animata-border {
+    display: inline-block;
+    border: 12px solid transparent;
+    border-image: url('/resurse/imagini/border_galerie.svg') 30 round;
+    border-radius: 4px;
+    line-height: 0;
+}
+
+// Containerul interior cu overflow hidden (nu afecteaza border-image)
+.galerie-animata-wrapper {
+    position: relative;
+    width: 480px;
+    height: 300px;
+    max-width: calc(100vw - 60px);
+    overflow: hidden;
+    background: #1e272e;
+
+    &:hover .galerie-animata-slide {
+        animation-play-state: paused;
+    }
+}
+
+.galerie-animata-slide {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    animation: slide-galerie-7 $durata-totala linear infinite;
+    transform-origin: center center;
+
+    img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+    }
+
+    figcaption {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        background: rgba(30, 39, 46, 0.8);
+        color: #f1f2f6;
+        padding: 0.4rem 0.6rem;
+        font-family: 'Oswald', sans-serif;
+        font-size: 0.85rem;
+        line-height: 1.3;
+    }
+}
+
+// Delay-uri individuale per slide, generate cu @for (Bonus 1 - SASS)
+@for $i from 1 through 7 {
+    .galerie-animata-slide:nth-child(#{$i}) {
+        animation-delay: -#{($i - 1) * 3}s;
+    }
+}
+
+// Keyframes: turtire pe verticala + rotire la iesire (Bonus 1)
+@keyframes slide-galerie-7 {
+    0%             { opacity: 0; transform: scaleY(0) rotateZ(-8deg); }
+    1.143%  { opacity: 1; transform: scaleY(1) rotateZ(0deg); }
+    11.429%  { opacity: 1; transform: scaleY(1) rotateZ(0deg); }
+    13.571%  { opacity: 0.3; transform: scaleY(0.05) rotateZ(14deg); }
+    14.286%            { opacity: 0; transform: scaleY(0) rotateZ(16deg); }
+    100%           { opacity: 0; }
+}
+
+// Nu se afiseaza pe ecran mediu si mic
+@media screen and (max-width: 1024px) {
+    .galerie-animata-border,
+    .galerie-animata-wrapper {
+        display: none !important;
+    }
+}
