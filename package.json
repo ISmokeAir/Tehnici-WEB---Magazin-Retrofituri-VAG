@@ -28,10 +28,11 @@
   },
   "homepage": "https://github.com/ISmokeAir/Tehnici-WEB---Magazin-Retrofituri-VAG#readme",
   "dependencies": {
+    "bootstrap": "^5.3.8",
     "ejs": "^5.0.2",
-    "express": "^4.22.2"
+    "express": "^4.22.2",
+    "sass": "^1.99.0",
+    "sharp": "^0.34.5"
   },
-  "devDependencies": {
-    "sass": "^1.99.0"
-  }
+  "devDependencies": {}
 }

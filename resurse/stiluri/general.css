@@ -393,3 +393,243 @@ a:active {
     outline: 2px solid var(--color-accent);
     outline-offset: 2px;
 }
+
+/* =========================================================
+   11. Efecte CSS – Etapa 5
+   ========================================================= */
+
+/* --- 11a. ::selection – schimbare text selectat (min 2 proprietati) --- */
+::selection {
+    background-color: var(--color-highlight);
+    color: var(--color-surface);
+    text-shadow: 1px 1px 3px rgba(0,0,0,0.3);
+}
+
+/* --- 11b. Text pe coloane (column-count) --- */
+.sectiune-coloane {
+    margin: 2rem 0;
+    padding: var(--box-pad);
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: 12px;
+    box-shadow: 0 5px 15px var(--color-shadow);
+}
+
+.text-coloane {
+    column-count: 2;
+    column-gap: 2.5rem;
+    column-rule: 2px solid var(--color-border);
+    text-align: justify;
+    hyphens: auto;
+}
+
+.text-coloane p {
+    margin-top: 0;
+    break-inside: avoid;
+}
+
+@media screen and (max-width: 1024px) {
+    .text-coloane { column-count: 1; }
+}
+@media screen and (max-width: 768px) {
+    .text-coloane { column-count: 1; }
+}
+
+/* --- 11c. Text scrolling animat orizontal --- */
+.text-scrolling-container {
+    overflow: hidden;
+    white-space: nowrap;
+    background-color: var(--color-highlight);
+    color: var(--color-surface);
+    padding: 0.45rem 0;
+    border-radius: 6px;
+    margin-bottom: 1rem;
+    font-weight: 600;
+    font-size: 0.9em;
+}
+
+.text-scrolling {
+    display: inline-block;
+    animation: scrollText 18s linear infinite;
+}
+
+@keyframes scrollText {
+    0%   { transform: translateX(100vw); }
+    100% { transform: translateX(-100%); }
+}
+
+@media screen and (max-width: 768px) {
+    .text-scrolling { animation: none; }
+    .text-scrolling-container { white-space: normal; text-align: center; }
+}
+
+/* --- 11d. Reflexie text (efect-css-reflexie-text) --- */
+.wrapper-reflexie {
+    display: inline-block;
+    margin-bottom: 0.5rem;
+    width: 100%;
+}
+
+.text-reflexie {
+    display: block;
+    position: relative;
+    margin-bottom: 0;
+}
+
+.reflexie-clone {
+    display: block;
+    transform: scaleY(-1);
+    opacity: 0.45;
+    pointer-events: none;
+    user-select: none;
+    margin-top: 0;
+    line-height: inherit;
+    font-size: inherit;
+    font-family: inherit;
+    color: inherit;
+    border-bottom: none;
+    /* Masca cu val eliptic repetat — unda pe apa */
+    -webkit-mask-image: repeating-linear-gradient(
+        to bottom,
+        rgba(0,0,0,0.7)  0%,
+        rgba(0,0,0,0.4) 20%,
+        rgba(0,0,0,0.1) 40%,
+        transparent     70%,
+        transparent    100%
+    );
+    mask-image: repeating-linear-gradient(
+        to bottom,
+        rgba(0,0,0,0.7)  0%,
+        rgba(0,0,0,0.4) 20%,
+        rgba(0,0,0,0.1) 40%,
+        transparent     70%,
+        transparent    100%
+    );
+    transition: -webkit-mask-image 0.4s ease, mask-image 0.4s ease;
+}
+
+/* Pe hover (pe text sau pe reflexie), animatia de val incepe */
+.text-reflexie:hover ~ .reflexie-clone,
+.reflexie-clone:hover {
+    animation: val-reflexie 1.8s ease-in-out infinite;
+}
+
+@keyframes val-reflexie {
+    0% {
+        -webkit-mask-image: repeating-linear-gradient(
+            to bottom,
+            rgba(0,0,0,0.7)  0%,
+            rgba(0,0,0,0.4) 20%,
+            rgba(0,0,0,0.1) 40%,
+            transparent     70%
+        );
+        mask-image: repeating-linear-gradient(
+            to bottom,
+            rgba(0,0,0,0.7)  0%,
+            rgba(0,0,0,0.4) 20%,
+            rgba(0,0,0,0.1) 40%,
+            transparent     70%
+        );
+    }
+    33% {
+        -webkit-mask-image: repeating-linear-gradient(
+            to bottom,
+            transparent      0%,
+            rgba(0,0,0,0.5) 15%,
+            rgba(0,0,0,0.8) 35%,
+            rgba(0,0,0,0.3) 55%,
+            transparent     75%
+        );
+        mask-image: repeating-linear-gradient(
+            to bottom,
+            transparent      0%,
+            rgba(0,0,0,0.5) 15%,
+            rgba(0,0,0,0.8) 35%,
+            rgba(0,0,0,0.3) 55%,
+            transparent     75%
+        );
+    }
+    66% {
+        -webkit-mask-image: repeating-linear-gradient(
+            to bottom,
+            rgba(0,0,0,0.2)  0%,
+            rgba(0,0,0,0.8) 25%,
+            rgba(0,0,0,0.4) 50%,
+            transparent     80%
+        );
+        mask-image: repeating-linear-gradient(
+            to bottom,
+            rgba(0,0,0,0.2)  0%,
+            rgba(0,0,0,0.8) 25%,
+            rgba(0,0,0,0.4) 50%,
+            transparent     80%
+        );
+    }
+    100% {
+        -webkit-mask-image: repeating-linear-gradient(
+            to bottom,
+            rgba(0,0,0,0.7)  0%,
+            rgba(0,0,0,0.4) 20%,
+            rgba(0,0,0,0.1) 40%,
+            transparent     70%
+        );
+        mask-image: repeating-linear-gradient(
+            to bottom,
+            rgba(0,0,0,0.7)  0%,
+            rgba(0,0,0,0.4) 20%,
+            rgba(0,0,0,0.1) 40%,
+            transparent     70%
+        );
+    }
+}
+
+/* Dezactivam animatii complexe pe ecran mic */
+@media screen and (max-width: 768px) {
+    .reflexie-clone { display: none; }
+    .text-scrolling-container { animation: none; }
+}
+
+/* --- Sectiune galerie pozitie in pagina principala --- */
+.sectiune-galerie { margin: var(--grid-gap) 0; }
+
+/* --- Galerie animata (Bonus 1) --- */
+.sectiune-galerie-animata {
+    margin: 2rem 0;
+    padding: var(--box-pad);
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: 12px;
+    box-shadow: 0 5px 15px var(--color-shadow);
+}
+
+.sectiune-galerie-animata h2 {
+    border-bottom: 2px solid var(--color-highlight);
+    display: inline-block;
+    margin-bottom: 0.4rem;
+}
+
+.galerie-animata-subtitlu {
+    font-size: 0.9em;
+    opacity: 0.75;
+    margin-bottom: 1.5rem;
+}
+
+.galerie-animata-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+}
+
+/* Mesajul "disponibil doar pe ecrane mari" — ascuns pe ecrane mari, vizibil pe mediu/mic */
+.galerie-animata-ascunsa {
+    display: none;
+    font-style: italic;
+    color: var(--color-text);
+    opacity: 0.6;
+    text-align: center;
+}
+
+@media screen and (max-width: 1024px) {
+    .galerie-animata-ascunsa { display: block; }
+}

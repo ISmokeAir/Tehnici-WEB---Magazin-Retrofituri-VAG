@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <%- include('../fragmente/head') %>
+    <!-- CSS generat dinamic de server pentru N=<%= nrImagini %> imagini (Bonus 1) -->
+    <link rel="stylesheet" href="/resurse/stiluri/galerie-animata.css">
+    <title>Galerie Animată | Magazin Retrofituri VAG</title>
+</head>
+
+<body id="sus">
+    <%- include('../fragmente/header') %>
+
+    <main>
+        <section class="sectiune-galerie-animata">
+            <h2>Galerie animată</h2>
+            <p class="galerie-animata-subtitlu">
+                <strong><%= nrImagini %></strong> proiecte selectate aleator — rotație continuă de
+                <strong><%= nrImagini * 3 %></strong> secunde.
+                <em>Treceți cursorul peste galerie pentru a opri animația.</em>
+            </p>
+
+            <div class="galerie-animata-container">
+                <div class="galerie-animata-border">
+                    <div class="galerie-animata-wrapper">
+                        <% imaginiAnimate.forEach(function(img) { %>
+                        <figure class="galerie-animata-slide">
+                            <img src="<%= caleGalerie %>/<%= img.fisier_imagine %>"
+                                 alt="<%= img.continut_alternativ %>"
+                                 title="<%= img.descriere_poza %>"
+                                 loading="eager">
+                            <figcaption><%= img.nume_poza %></figcaption>
+                        </figure>
+                        <% }); %>
+                    </div>
+                </div>
+
+                <p class="galerie-animata-ascunsa">
+                    <i class="fa-solid fa-circle-info"></i>
+                    Galeria animată este disponibilă doar pe ecrane mari (min. 1024px).
+                </p>
+            </div>
+        </section>
+    </main>
+
+    <%- include('../fragmente/footer') %>
+
+    <a href="#sus" id="link-top" title="Revino rapid la începutul paginii">
+        <div id="triunghi">&#8593;</div>
+    </a>
+</body>
+</html>

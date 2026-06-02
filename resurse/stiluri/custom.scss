@@ -1,0 +1,128 @@
+// ============================================================
+//  custom.scss – Customizare Bootstrap cu schema cromatica VAG
+// ============================================================
+
+// --- Culori teme (aplicam schema cromatica a site-ului) ---
+$primary:   #0fbcf9;   // highlight albastru
+$secondary: #ff3f34;   // accent rosu
+$success:   #27ae60;
+$warning:   #eccc68;   // gold – culoarea de gradient
+$dark:      #1e272e;
+$light:     #f1f2f6;
+
+// --- Tema "primary" cu background albastru ---
+$theme-colors: (
+  "primary":   $primary,
+  "secondary": $secondary,
+  "success":   $success,
+  "warning":   $warning,
+  "dark":      $dark,
+  "light":     $light
+);
+
+// --- Culori font ---
+$body-color:       #1e272e;
+$headings-color:   #1e272e;
+$link-color:       $primary;
+$link-hover-color: #0a8fbe;
+
+// --- Dimensiuni ecran (breakpoints diferite pt mediu si mare) ---
+$grid-breakpoints: (
+  xs:  0,
+  sm:  576px,
+  md:  768px,     // ecran mediu
+  lg:  1024px,    // ecran mare (diferit de Bootstrap default 992px)
+  xl:  1280px,
+  xxl: 1536px
+);
+
+$container-max-widths: (
+  sm:  540px,
+  md:  720px,
+  lg:  1000px,
+  xl:  1240px,
+  xxl: 1500px
+);
+
+// --- Border radius ---
+$border-radius:    12px;
+$border-radius-sm: 6px;
+$border-radius-lg: 16px;
+$border-radius-pill: 50rem;
+
+// --- Dimensiuni headinguri ---
+$h1-font-size: 2.5rem;
+$h2-font-size: 1.8rem;
+$h3-font-size: 1.4rem;
+$h4-font-size: 1.2rem;
+$h5-font-size: 1.05rem;
+
+// --- Fonturi ---
+$font-family-base:      'Roboto', sans-serif;
+$headings-font-family:  'Oswald', sans-serif;
+$font-size-base:        1rem;
+
+// --- Butoane ---
+$btn-border-radius:     $border-radius;
+$btn-border-width:      2px;
+$btn-font-weight:       600;
+
+// --- Input-uri ---
+$input-border-radius:   $border-radius-sm;
+$input-border-color:    #d2dae2;
+$input-focus-border-color: $primary;
+
+// --- Carduri ---
+$card-border-radius:    $border-radius;
+$card-border-color:     #d2dae2;
+
+// --- Spacer ---
+$spacer: 1rem;
+
+// --- Import Bootstrap SCSS (dupa ce am definit variabilele) ---
+// Calea relativa: resurse/stiluri/ -> ../../ -> radacina proiect -> node_modules/...
+@import "../../node_modules/bootstrap/scss/bootstrap";
+
+// ============================================================
+//  Corectii pentru integrarea cu stilurile existente ale site-ului
+//  (Bootstrap reseteaza unele stiluri implicite pe care le avem deja)
+// ============================================================
+
+// Pastram fonturile Google Fonts definite in head.ejs
+body {
+  font-family: $font-family-base;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: $headings-font-family;
+}
+
+// Corectam link-urile din meniu sa nu fie afectate de Bootstrap
+nav#nav-principal a {
+  text-decoration: none;
+  color: var(--color-text);
+}
+
+// Imaginile din galerie nu trebuie sa aiba stilul Bootstrap
+.galerie-figura img {
+  max-width: 100%;
+  height: auto;
+  border-radius: $border-radius;
+  display: block;
+}
+
+// Elementele Bootstrap de demonstratie a customizarii
+.demo-bootstrap {
+  margin: 1.5rem 0;
+
+  .badge-demo {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    margin-bottom: 1rem;
+  }
+
+  .card-demo {
+    max-width: 320px;
+  }
+}

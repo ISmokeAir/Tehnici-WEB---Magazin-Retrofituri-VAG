@@ -1,0 +1,78 @@
+{
+  "cale_galerie": "/resurse/imagini/galerie",
+  "imagini": [
+    {
+      "fisier_imagine": "camera_instalata.png",
+      "nume_poza": "Cameră Highline instalată",
+      "continut_alternativ": "Cameră de marșarier Highline VAG instalată pe Volkswagen Golf 7",
+      "descriere_poza": "Instalare cameră Highline originală VAG pe Golf 7 GTI. Cameră OEM cu interfață CAN-bus integrată.",
+      "atribuire": null,
+      "intervale_zile": [["luni", "miercuri"], ["sambata", "sambata"]]
+    },
+    {
+      "fisier_imagine": "navigatie_mib2.png",
+      "nume_poza": "Navigație MIB2 activată",
+      "continut_alternativ": "Sistem de navigație MIB2 activat pe Audi A4 B9",
+      "descriere_poza": "Upgrade sistem navigație MIB2 cu hărți Europe Plus pe Audi A4 B9. Activare completă prin ODIS.",
+      "atribuire": null,
+      "intervale_zile": [["marti", "joi"], ["duminica", "duminica"]]
+    },
+    {
+      "fisier_imagine": "carplay_activat.png",
+      "nume_poza": "CarPlay & Android Auto activ",
+      "continut_alternativ": "Activare CarPlay și Android Auto pe Volkswagen Passat B8",
+      "descriere_poza": "Activare wireless CarPlay și Android Auto pe Volkswagen Passat B8 prin codare ODIS. Fără hardware suplimentar.",
+      "atribuire": null,
+      "intervale_zile": [["luni", "vineri"]]
+    },
+    {
+      "fisier_imagine": "volan_sport.png",
+      "nume_poza": "Volan Sport cu comenzi",
+      "continut_alternativ": "Volan sport multifunction cu paddle shifters instalat pe Seat Leon",
+      "descriere_poza": "Instalare volan sport OEM cu paddle shifters și comenzi multifuncționale pe Seat Leon Mk3. Codare completă.",
+      "atribuire": null,
+      "intervale_zile": [["miercuri", "sambata"]]
+    },
+    {
+      "fisier_imagine": "interior_vag.png",
+      "nume_poza": "Interior modernizat VAG",
+      "continut_alternativ": "Interior complet modernizat pe Skoda Octavia III cu sistem multimedia",
+      "descriere_poza": "Modernizare completă interior Skoda Octavia III: navigație, cameră, CarPlay și iluminare ambientală. Proiect complex finalizat în 2 zile.",
+      "atribuire": {
+        "autor": "Proiect propriu Magazin Retrofituri VAG",
+        "licenta": "CC0",
+        "sursa": "Arhivă internă"
+      },
+      "intervale_zile": [["joi", "duminica"]]
+    },
+    {
+      "fisier_imagine": "camera_highline.png",
+      "nume_poza": "Kit complet cameră Highline",
+      "continut_alternativ": "Kit complet cameră Highline VAG cu cablaj și interfață",
+      "descriere_poza": "Kit complet de cameră Highline cu cablaj OEM, modul de interfață și ebook de instrucțiuni. Compatibil Golf 7, Tiguan 2, Passat B8.",
+      "atribuire": null,
+      "intervale_zile": [["luni", "marti"], ["joi", "vineri"], ["duminica", "duminica"]]
+    },
+    {
+      "fisier_imagine": "odis_diagnoza.png",
+      "nume_poza": "Sesiune ODIS diagnoză",
+      "continut_alternativ": "Sesiune de diagnoză și codare cu ODIS Engineering pe Audi Q5",
+      "descriere_poza": "Sesiune completă de diagnoză și codare cu ODIS Engineering pe Audi Q5. Rezolvare Component Protection și activare funcții ascunse.",
+      "atribuire": null,
+      "intervale_zile": [["luni", "vineri"]]
+    },
+    {
+      "fisier_imagine": "rezultat_retrofit.png",
+      "nume_poza": "Rezultat final retrofit",
+      "continut_alternativ": "Rezultatul final al unui proiect complet de retrofit VAG",
+      "descriere_poza": "Rezultatul unui proiect complet de retrofit: navigație originală MIB3, cameră Highline, CarPlay wireless și iluminare ambientală în 64 de culori.",
+      "atribuire": {
+        "autor": "Magazin Retrofituri VAG",
+        "licenta": "CC-BY",
+        "sursa": "Portofoliu intern",
+        "link": "https://retrofitvag.ro"
+      },
+      "intervale_zile": [["marti", "sambata"]]
+    }
+  ]
+}

@@ -11,7 +11,9 @@
     <main class="grid-layout">
         <!-- Zona 1: Prezentare -->
         <section id="zona1" class="grid-z1">
-            <h2>Bun venit la specialiștii în retrofit</h2>
+            <div class="wrapper-reflexie">
+                <h2 class="text-reflexie">Bun venit la specialiștii în retrofit</h2>
+            </div>
             <article>
                 <h3>Cine suntem?</h3>
                 <p><strong>Atenție! Reducere de 10% la toate manoperele de instalare!</strong></p>
@@ -116,6 +118,10 @@
 
         <!-- Zona 8: Diverse -->
         <section id="zona8" class="grid-z8">
+            <!-- Text animat scrolling -->
+            <div class="text-scrolling-container" aria-label="Ofertă specială">
+                <span class="text-scrolling">🔧 Reducere 10% la manoperă &nbsp;&nbsp;|&nbsp;&nbsp; Camere Highline OEM pe stoc &nbsp;&nbsp;|&nbsp;&nbsp; ODIS online în 24h &nbsp;&nbsp;|&nbsp;&nbsp; CarPlay wireless fără hardware &nbsp;&nbsp;|&nbsp;&nbsp; Garanție 12 luni</span>
+            </div>
             <h2>Media și Componente</h2>
 
             <figure>
@@ -175,10 +181,35 @@
         </section>
     </main>
 
+    <!-- Galerie inclusa din fragmentul comun -->
+    <%- include('../fragmente/galerie') %>
+
+    <!-- Text pe coloane (efect CSS column-count) -->
+    <section class="sectiune-coloane">
+        <h2>Despre tehnologia de retrofit VAG</h2>
+        <div class="text-coloane">
+            <p>Sistemele de retrofit VAG reprezintă cea mai elegantă metodă de a adăuga funcționalități moderne unui vehicul fără a compromite integritatea sa originală. Spre deosebire de soluțiile aftermarket, componentele originale VAG comunică nativ cu toate modulele electronice ale mașinii prin rețeaua CAN-bus.</p>
+            <p>Instalarea unui kit de cameră Highline implică înlocuirea unui simplu cablu de date și adăugarea camerei OEM, urmată de o sesiune de codare ODIS. Rezultatul este indistinguibil de o configurație de fabrică.</p>
+            <p>Activarea CarPlay wireless pe platformele MIB2.5 și MIB3 nu necesită hardware suplimentar — o simplă codare a parametrilor în modulul de infotainment este suficientă pe vehiculele compatibile, economisind sute de euro față de soluțiile aftermarket.</p>
+            <p>Navigația originală MIB3 oferă hărți actualizabile online, integrare completă cu calculatoarele de bord și compatibilitate cu toate sistemele de asistență la condus, avantaje imposibil de replicat fidel prin soluții terțe.</p>
+        </div>
+    </section>
+
     <%- include('../fragmente/footer') %>
 
     <a href="#sus" id="link-top" title="Revino rapid la începutul paginii">
         <div id="triunghi">&#8593;</div>
     </a>
+
+    <script>
+        /* Reflexie: dubleaza elementele .text-reflexie si aplica clasa reflexie-clone */
+        document.querySelectorAll('.text-reflexie').forEach(function(el) {
+            var clone = el.cloneNode(true);
+            clone.classList.remove('text-reflexie');
+            clone.classList.add('reflexie-clone');
+            clone.setAttribute('aria-hidden', 'true');
+            el.parentNode.insertBefore(clone, el.nextSibling);
+        });
+    </script>
 </body>
 </html>

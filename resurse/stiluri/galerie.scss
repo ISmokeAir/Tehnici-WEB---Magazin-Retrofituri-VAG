@@ -1,0 +1,153 @@
+// ============================================================
+//  galerie.scss – Stiluri galerie statica
+// ============================================================
+
+$tranzitie-galerie: 800ms ease;
+$sepia-initial:     100%;
+$sepia-hover:       0%;
+$galerie-gap:       1.2rem;
+
+// --- Sectiunea galerie (wrapper comun) ---
+.sectiune-galerie {
+    margin: 2rem 0;
+    padding: var(--box-pad, 1.5rem);
+    background-color: var(--color-surface, #fff);
+    border: 1px solid var(--color-border, #d2dae2);
+    border-radius: 12px;
+    box-shadow: 0 5px 15px var(--color-shadow, rgba(0,0,0,0.05));
+
+    h2 {
+        border-bottom: 2px solid var(--color-highlight, #0fbcf9);
+        display: inline-block;
+        margin-bottom: 0.4rem;
+        font-family: 'Oswald', sans-serif;
+    }
+
+    .galerie-subtitlu {
+        color: var(--color-text, #1e272e);
+        opacity: 0.7;
+        margin-bottom: 1.5rem;
+        font-size: 0.95em;
+    }
+}
+
+// --- Grid galerie: zig-zag pe 3 coloane (ecran mare) ---
+// Fiecare rand contine 2 imagini: una la col 1, una la col 3
+// Coloana 2 ramane libera => efect vizual de zig-zag
+.galerie-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: $galerie-gap;
+    counter-reset: galerie-index;
+
+    // Imaginile impare (1, 3, 5...) la coloana 1
+    figure.galerie-figura:nth-child(odd) {
+        grid-column: 1;
+    }
+
+    // Imaginile pare (2, 4, 6...) la coloana 3
+    figure.galerie-figura:nth-child(even) {
+        grid-column: 3;
+    }
+}
+
+// --- Figura individuala ---
+figure.galerie-figura {
+    margin: 0;
+    position: relative;
+    overflow: hidden;
+    border-radius: 10px;
+    counter-increment: galerie-index;
+
+    picture {
+        display: block;
+        width: 100%;
+    }
+
+    img {
+        width: 100%;
+        height: 220px;
+        object-fit: cover;
+        display: block;
+        border-radius: 10px;
+        // Stare initiala: sepia 100%
+        filter: sepia($sepia-initial);
+        transition: filter $tranzitie-galerie;
+    }
+
+    figcaption {
+        padding: 0.6rem 0.4rem 0.2rem;
+        font-size: 0.9em;
+        font-family: 'Oswald', sans-serif;
+
+        // Indexul roman inainte de text, generat prin CSS counter
+        &::before {
+            content: counter(galerie-index, lower-roman) ". ";
+            font-weight: 700;
+            color: var(--color-highlight, #0fbcf9);
+        }
+
+        // Culoarea textului: initiala semitransparenta
+        color: rgba(30, 39, 46, 0.4);
+        text-shadow: 0px 0px 0px rgba(0, 0, 0, 0);
+        transition:
+            color          $tranzitie-galerie,
+            text-shadow    $tranzitie-galerie;
+
+        .atribuire {
+            display: block;
+            font-size: 0.8em;
+            opacity: 0.6;
+            font-family: 'Roboto', sans-serif;
+        }
+    }
+
+    // --- Hover: sepia dispare, text apare cu umbra ---
+    &:hover {
+        img {
+            filter: sepia($sepia-hover);
+        }
+
+        figcaption {
+            color: var(--color-text, #1e272e);
+            text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.25);
+        }
+    }
+}
+
+// --- Ecran mediu: 2 coloane, fara spatii libere ---
+@media screen and (max-width: 1024px) {
+    .galerie-grid {
+        grid-template-columns: repeat(2, 1fr);
+
+        figure.galerie-figura:nth-child(odd),
+        figure.galerie-figura:nth-child(even) {
+            grid-column: auto;
+        }
+    }
+}
+
+// --- Ecran mic: 1 coloana ---
+@media screen and (max-width: 768px) {
+    .galerie-grid {
+        grid-template-columns: 1fr;
+
+        figure.galerie-figura:nth-child(odd),
+        figure.galerie-figura:nth-child(even) {
+            grid-column: auto;
+        }
+    }
+
+    .galerie-figura img {
+        height: 180px;
+    }
+}
+
+// --- Mesaj galerie goala ---
+.galerie-gol {
+    text-align: center;
+    font-style: italic;
+    color: var(--color-text, #1e272e);
+    opacity: 0.6;
+    padding: 2rem;
+}
