@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <%- include('../fragmente/head') %>
+    <title>Seturi Produse | Magazin Retrofituri VAG</title>
+    <link rel="stylesheet" href="/resurse/stiluri/produse.css">
+</head>
+<body id="sus">
+    <%- include('../fragmente/header') %>
+    <main>
+        <h2><i class="fa-solid fa-layer-group"></i> Seturi de produse</h2>
+        <p class="text-muted mb-4">Cumpără un set complet și beneficiezi de reducere automată!</p>
+
+        <div class="seturi-lista">
+        <% for (const set of seturi) { %>
+            <article class="set-card">
+                <h3>
+                    <a href="/set/<%= set.id %>"><%= set.nume %></a>
+                </h3>
+                <p class="set-descriere"><%= set.descriere %></p>
+
+                <ul class="set-produse-lista">
+                <% for (const p of set.produse) { %>
+                    <li>
+                        <a href="/produs/<%= p.id %>" class="set-produs-link">
+                            <img src="<%= p.imagine %>" alt="<%= p.nume %>" class="set-produs-img">
+                            <span><%= p.nume %></span>
+                            <span class="text-muted small"><%= p.pret.toFixed(2) %> lei</span>
+                        </a>
+                    </li>
+                <% } %>
+                </ul>
+
+                <div class="set-pret-bloc">
+                    <span class="set-pret-vechi"><%= set.sumaPret.toFixed(2) %> lei</span>
+                    <span class="set-reducere">-<%= set.reducereProc %>%</span>
+                    <span class="set-pret-nou"><%= set.pretSet.toFixed(2) %> lei</span>
+                    <a href="/set/<%= set.id %>" class="btn btn-primary btn-sm ms-3">
+                        <i class="fa-solid fa-eye"></i> Detalii set
+                    </a>
+                </div>
+            </article>
+        <% } %>
+        </div>
+    </main>
+    <%- include('../fragmente/footer') %>
+</body>
+</html>

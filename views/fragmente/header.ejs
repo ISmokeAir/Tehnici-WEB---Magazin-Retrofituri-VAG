@@ -27,11 +27,29 @@
                     <a href="/despre"><i class="fa-solid fa-circle-info"></i> <span class="nav-text">Despre noi</span></a>
                 </li>
                 <li>
-                    <a href="#"><i class="fa-solid fa-box"></i> <span class="nav-text">Produse</span></a>
+                    <a href="/produse"><i class="fa-solid fa-box"></i> <span class="nav-text">Produse</span></a>
                     <ul class="submeniu">
-                        <li><a href="/kituri"><i class="fa-solid fa-toolbox"></i> Kituri Retrofit</a></li>
-                        <li><a href="/cablaje"><i class="fa-solid fa-plug"></i> Cablaje</a></li>
-                        <li><a href="/produse"><i class="fa-solid fa-store"></i> Toate produsele</a></li>
+                        <%
+                        const _cats = (typeof categoriiProduse !== 'undefined') ? categoriiProduse : [];
+                        const iconCateg = {
+                            navigatie:    'fa-map',
+                            camera:       'fa-camera',
+                            conectivitate:'fa-wifi',
+                            interior:     'fa-car',
+                            iluminare:    'fa-lightbulb'
+                        };
+                        %>
+                        <li><a href="/produse"><i class="fa-solid fa-store"></i> Toate</a></li>
+                        <% for (const cat of _cats) { %>
+                        <li>
+                            <a href="/produse?categorie=<%= cat %>">
+                                <i class="fa-solid <%= iconCateg[cat] || 'fa-tag' %>"></i>
+                                <%= cat.charAt(0).toUpperCase() + cat.slice(1) %>
+                            </a>
+                        </li>
+                        <% } %>
+                        <!-- [BONUS 17] Link seturi -->
+                        <li><a href="/seturi"><i class="fa-solid fa-layer-group"></i> Seturi</a></li>
                     </ul>
                 </li>
                 <li>
@@ -48,18 +66,52 @@
         </nav>
 
         <img src="/resurse/imagini/logo.png" alt="Sigla Magazin Retrofituri VAG" width="250" class="logo-header">
+
+        <!-- [BONUS 19] Buton deschidere orar -->
+        <button id="btn-orar" class="btn-orar-header" title="Afișează programul de lucru" aria-label="Program de lucru">
+            <i class="fa-solid fa-clock"></i>
+            <span class="nav-text ms-1">Orar</span>
+        </button>
+
+        <!-- [BONUS 2] Selector 4 teme: Light / Dark / Sport / Retro -->
+        <div class="tema-container" title="Schimbă tema">
+            <label for="tema-select" class="visually-hidden">Temă</label>
+            <select id="tema-select" class="tema-select form-select form-select-sm">
+                <option value="light">☀️ Light</option>
+                <option value="dark">🌙 Dark</option>
+                <option value="sport">🏎️ Sport</option>
+                <option value="retro">🍂 Retro</option>
+            </select>
+        </div>
+
         <p class="info-utilizator">IP vizitator: <strong><%= ip %></strong></p>
     </header>
 
+    <%- include('./orar') %>
+
     <script>
-        const hamburger = document.getElementById('hamburger');
-        const navPrincipal = document.getElementById('nav-principal');
-        hamburger.addEventListener('click', function() {
-            navPrincipal.classList.toggle('deschis');
-        });
-        document.addEventListener('click', function(e) {
-            if (!navPrincipal.contains(e.target) && !hamburger.contains(e.target)) {
-                navPrincipal.classList.remove('deschis');
+        // [BONUS 2] Tema
+        (function() {
+            var tema   = localStorage.getItem('tema') || 'light';
+            var select = document.getElementById('tema-select');
+            document.documentElement.setAttribute('data-tema', tema);
+            if (select) select.value = tema;
+            if (select) {
+                select.addEventListener('change', function() {
+                    document.documentElement.setAttribute('data-tema', this.value);
+                    localStorage.setItem('tema', this.value);
+                });
             }
-        });
+        })();
+
+        (function() {
+            var hamburger    = document.getElementById('hamburger');
+            var navPrincipal = document.getElementById('nav-principal');
+            if (!hamburger) return;
+            hamburger.addEventListener('click', function() { navPrincipal.classList.toggle('deschis'); });
+            document.addEventListener('click', function(e) {
+                if (!navPrincipal.contains(e.target) && !hamburger.contains(e.target))
+                    navPrincipal.classList.remove('deschis');
+            });
+        })();
     </script>

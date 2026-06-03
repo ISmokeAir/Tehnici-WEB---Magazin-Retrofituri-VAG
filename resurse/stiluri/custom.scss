@@ -79,6 +79,18 @@ $card-border-color:     #d2dae2;
 // --- Spacer ---
 $spacer: 1rem;
 
+// --- Range slider: bulina cu 50% mai mare decat font-size-ul html-ului (18px * 1.5 = 27px) ---
+$form-range-thumb-width:          1.5rem;   // 50% mai mare fata de 1rem (font-size html)
+$form-range-thumb-height:         $form-range-thumb-width;
+$form-range-thumb-bg:             $primary;
+$form-range-thumb-active-bg:      darken($primary, 12%);
+$form-range-thumb-border:         0;
+$form-range-thumb-box-shadow:     0 .1rem .25rem rgba(0, 0, 0, .1);
+$form-range-track-height:         .5rem;
+$form-range-track-bg:             rgba($primary, 0.25);
+$form-range-track-border-radius:  1rem;
+$form-range-track-box-shadow:     inset 0 .25rem .25rem rgba(0, 0, 0, .1);
+
 // --- Import Bootstrap SCSS (dupa ce am definit variabilele) ---
 // Calea relativa: resurse/stiluri/ -> ../../ -> radacina proiect -> node_modules/...
 @import "../../node_modules/bootstrap/scss/bootstrap";

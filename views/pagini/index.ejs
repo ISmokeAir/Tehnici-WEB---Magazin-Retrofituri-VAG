@@ -51,6 +51,50 @@
             </div>
         </section>
 
+        <!-- [BONUS 12] Oferta curenta cu timer -->
+        <% var _oferta = locals.ofertaCurenta || null; %>
+        <% if (_oferta) { %>
+        <section class="grid-z1" style="grid-area:auto;margin-bottom:0">
+            <div class="oferta-banner" id="oferta-banner-home"
+                 data-expira="<%= _oferta.data_finalizare %>"
+                 data-categorie="<%= _oferta.categorie %>"
+                 data-reducere="<%= _oferta.reducere %>">
+                <div>
+                    <h3 style="color:#fff"><i class="fa-solid fa-fire"></i>
+                        Ofertă specială acum: <strong>-<%= _oferta.reducere %>%</strong>
+                        la <strong><%= _oferta.categorie.charAt(0).toUpperCase()+_oferta.categorie.slice(1) %></strong>
+                    </h3>
+                    <a href="/produse?categorie=<%= _oferta.categorie %>" class="btn btn-light btn-sm">
+                        <i class="fa-solid fa-arrow-right"></i> Vezi produsele
+                    </a>
+                </div>
+                <div>
+                    <span class="small" style="color:#fff">Expiră în:</span>
+                    <span class="oferta-timer" id="oferta-timer-home">--:--:--</span>
+                </div>
+            </div>
+        </section>
+        <% } %>
+
+        <!-- [BONUS 18] Produse noi recent adaugate -->
+        <% var _produseNoi = locals.produseNoi || []; %>
+        <% if (_produseNoi.length > 0) { %>
+        <section class="grid-z1" style="grid-area:auto;margin-bottom:0">
+            <h2><i class="fa-solid fa-star"></i> Produse noi</h2>
+            <div class="produse-noi-grid">
+            <% for (const pn of _produseNoi) { %>
+                <div class="produs-nou-card">
+                    <a href="/produs/<%= pn.id %>">
+                        <img src="<%= pn.imagine %>" alt="<%= pn.nume %>">
+                    </a>
+                    <a href="/produs/<%= pn.id %>"><%= pn.nume %></a>
+                    <p class="small text-muted"><%= pn.pret.toFixed(2) %> lei</p>
+                </div>
+            <% } %>
+            </div>
+        </section>
+        <% } %>
+
         <!-- Zona 3: Calendar -->
         <section id="zona3" class="grid-z3">
             <h2>Calendar Evenimente</h2>
@@ -200,6 +244,27 @@
     <a href="#sus" id="link-top" title="Revino rapid la începutul paginii">
         <div id="triunghi">&#8593;</div>
     </a>
+
+    <script>
+    // [B12] Timer oferta homepage
+    (function() {
+        var banner  = document.getElementById('oferta-banner-home');
+        var timerEl = document.getElementById('oferta-timer-home');
+        if (!banner || !timerEl) return;
+        var expira = new Date(banner.dataset.expira);
+        function tick() {
+            var diff = expira - new Date();
+            if (diff <= 0) { banner.style.display='none'; return; }
+            var ore = Math.floor(diff/3600000);
+            var min = Math.floor((diff%3600000)/60000);
+            var sec = Math.floor((diff%60000)/1000);
+            timerEl.textContent = String(ore).padStart(2,'0')+':'+String(min).padStart(2,'0')+':'+String(sec).padStart(2,'0');
+            timerEl.classList.toggle('urgent', diff < 10000);
+        }
+        tick();
+        setInterval(tick, 1000);
+    })();
+    </script>
 
     <script>
         /* Reflexie: dubleaza elementele .text-reflexie si aplica clasa reflexie-clone */
