@@ -1,0 +1,28 @@
+{
+  "oferte": [
+    {
+      "categorie": "interior",
+      "data_incepere": "2026-06-03T11:13:59.810Z",
+      "data_finalizare": "2026-06-03T11:15:59.810Z",
+      "reducere": 45
+    },
+    {
+      "categorie": "iluminare",
+      "data_incepere": "2026-06-03T11:11:59.782Z",
+      "data_finalizare": "2026-06-03T11:13:59.782Z",
+      "reducere": 25
+    },
+    {
+      "categorie": "interior",
+      "data_incepere": "2026-06-03T11:10:29.757Z",
+      "data_finalizare": "2026-06-03T11:12:29.757Z",
+      "reducere": 10
+    },
+    {
+      "categorie": "iluminare",
+      "data_incepere": "2026-06-03T11:08:29.742Z",
+      "data_finalizare": "2026-06-03T11:10:29.742Z",
+      "reducere": 45
+    }
+  ]
+}

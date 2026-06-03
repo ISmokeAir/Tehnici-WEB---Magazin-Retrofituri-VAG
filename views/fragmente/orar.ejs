@@ -1,0 +1,83 @@
+<!-- [BONUS 19] Orar vizibil pe orice pagina -->
+<div id="orar-overlay" class="orar-overlay" aria-hidden="true">
+    <div class="orar-box" role="dialog" aria-label="Program de lucru">
+        <button class="orar-close" id="orar-close" aria-label="Inchide orar">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+        <h3><i class="fa-solid fa-clock"></i> Program de lucru</h3>
+        <table class="orar-table">
+            <thead>
+                <tr><th>Zi</th><th>Interval 1</th><th>Interval 2</th></tr>
+            </thead>
+            <tbody>
+                <tr data-zi="1"><td>Luni</td>    <td>09:00 – 13:00</td><td>14:00 – 18:00</td></tr>
+                <tr data-zi="2"><td>Marți</td>   <td>09:00 – 13:00</td><td>14:00 – 18:00</td></tr>
+                <tr data-zi="3"><td>Miercuri</td><td>09:00 – 13:00</td><td>14:00 – 18:00</td></tr>
+                <tr data-zi="4"><td>Joi</td>     <td>09:00 – 13:00</td><td>14:00 – 18:00</td></tr>
+                <tr data-zi="5"><td>Vineri</td>  <td>09:00 – 13:00</td><td>14:00 – 17:00</td></tr>
+                <tr data-zi="6"><td>Sâmbătă</td> <td>10:00 – 14:00</td><td>—</td></tr>
+                <tr data-zi="0"><td>Duminică</td><td colspan="2" class="text-center text-muted">Închis</td></tr>
+            </tbody>
+        </table>
+        <p id="orar-status" class="orar-status"></p>
+    </div>
+</div>
+
+<script>
+(function() {
+    var ORAR = {
+        1: [[9*60, 13*60], [14*60, 18*60]],
+        2: [[9*60, 13*60], [14*60, 18*60]],
+        3: [[9*60, 13*60], [14*60, 18*60]],
+        4: [[9*60, 13*60], [14*60, 18*60]],
+        5: [[9*60, 13*60], [14*60, 17*60]],
+        6: [[10*60, 14*60]],
+        0: []
+    };
+
+    function esteDeschisSacum() {
+        var acum = new Date();
+        var min  = acum.getHours() * 60 + acum.getMinutes();
+        return (ORAR[acum.getDay()] || []).some(function(iv) { return min >= iv[0] && min < iv[1]; });
+    }
+
+    function marcheazaZiCurenta() {
+        var zi = new Date().getDay();
+        document.querySelectorAll('.orar-table tr[data-zi]').forEach(function(tr) {
+            if (parseInt(tr.getAttribute('data-zi')) === zi) tr.classList.add('orar-zi-curenta');
+        });
+        var statusEl = document.getElementById('orar-status');
+        if (statusEl) {
+            statusEl.textContent = esteDeschisSacum() ? '✅ Acum suntem DESCHISI' : '🔴 Acum suntem INCHISI';
+            statusEl.className   = 'orar-status ' + (esteDeschisSacum() ? 'deschis' : 'inchis');
+        }
+    }
+
+    function deschideOrar() {
+        var el = document.getElementById('orar-overlay');
+        if (!el) return;
+        el.classList.add('activ');
+        el.setAttribute('aria-hidden', 'false');
+        marcheazaZiCurenta();
+        clearTimeout(window._orarTimer);
+        window._orarTimer = setTimeout(inchideOrar, 15000);
+    }
+
+    function inchideOrar() {
+        var el = document.getElementById('orar-overlay');
+        if (!el) return;
+        el.classList.remove('activ');
+        el.setAttribute('aria-hidden', 'true');
+        clearTimeout(window._orarTimer);
+    }
+
+    document.addEventListener('DOMContentLoaded', function() {
+        var btnOrar  = document.getElementById('btn-orar');
+        var btnClose = document.getElementById('orar-close');
+        var overlay  = document.getElementById('orar-overlay');
+        if (btnOrar)  btnOrar.addEventListener('click', function(e) { e.stopPropagation(); deschideOrar(); });
+        if (btnClose) btnClose.addEventListener('click', inchideOrar);
+        if (overlay)  overlay.addEventListener('click', function(e) { if (e.target === overlay) inchideOrar(); });
+    });
+})();
+</script>

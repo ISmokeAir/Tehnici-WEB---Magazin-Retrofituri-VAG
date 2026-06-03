@@ -1,0 +1,124 @@
+<%
+var p1 = locals.p1 || null;
+var p2 = locals.p2 || null;
+%><!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <title>Comparare Produse | Magazin Retrofituri VAG</title>
+    <link rel="stylesheet" href="/resurse/stiluri/custom.css">
+    <link rel="stylesheet" href="/resurse/stiluri/general.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        (function(){
+            var t = localStorage.getItem('tema') || 'light';
+            document.documentElement.setAttribute('data-tema', t);
+        })();
+    </script>
+    <style>
+        body { padding: 1.5rem; }
+        .comp-titlu { color: var(--color-highlight); margin-bottom: 1.5rem; }
+        .comp-tabel { width: 100%; border-collapse: collapse; }
+        .comp-tabel th, .comp-tabel td {
+            padding: 0.6rem 1rem;
+            border: 1px solid var(--color-border);
+            vertical-align: middle;
+        }
+        .comp-tabel th.cap-produs {
+            background: var(--color-highlight-light);
+            text-align: center;
+            font-size: 1rem;
+        }
+        .comp-tabel .rand-eticheta {
+            background: var(--color-surface);
+            font-weight: 600;
+            width: 25%;
+            color: var(--color-text);
+        }
+        .comp-tabel td { background: var(--color-surface); color: var(--color-text); }
+        .comp-img { width: 120px; height: 90px; object-fit: cover; border-radius: 8px; display: block; margin: 0 auto; max-width:100%; min-width:unset; }
+        .diff-highlight td { background: rgba(15,188,249,0.07); }
+        .btn-inchide { float: right; }
+    </style>
+</head>
+<body>
+    <button class="btn btn-outline-secondary btn-sm btn-inchide" onclick="window.close()">
+        <i class="fa-solid fa-xmark"></i> Închide
+    </button>
+
+    <h2 class="comp-titlu"><i class="fa-solid fa-table-columns"></i> Comparare produse</h2>
+
+    <% if (!p1 || !p2) { %>
+    <p class="text-danger">Eroare: nu s-au putut incarca produsele pentru comparare.</p>
+    <% } else { %>
+    <table class="comp-tabel">
+        <thead>
+            <tr>
+                <th class="rand-eticheta">Caracteristică</th>
+                <th class="cap-produs">
+                    <a href="/produs/<%= p1.id %>"><%= p1.nume %></a>
+                </th>
+                <th class="cap-produs">
+                    <a href="/produs/<%= p2.id %>"><%= p2.nume %></a>
+                </th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td class="rand-eticheta">Imagine</td>
+                <td><img src="<%= p1.imagine %>" alt="<%= p1.nume %>" class="comp-img"></td>
+                <td><img src="<%= p2.imagine %>" alt="<%= p2.nume %>" class="comp-img"></td>
+            </tr>
+            <tr class="<%= p1.categorie !== p2.categorie ? 'diff-highlight' : '' %>">
+                <td class="rand-eticheta">Categorie</td>
+                <td><%= p1.categorie.charAt(0).toUpperCase()+p1.categorie.slice(1) %></td>
+                <td><%= p2.categorie.charAt(0).toUpperCase()+p2.categorie.slice(1) %></td>
+            </tr>
+            <tr class="<%= p1.pret !== p2.pret ? 'diff-highlight' : '' %>">
+                <td class="rand-eticheta">Preț</td>
+                <td><strong><%= parseFloat(p1.pret).toFixed(2) %> lei</strong></td>
+                <td><strong><%= parseFloat(p2.pret).toFixed(2) %> lei</strong></td>
+            </tr>
+            <tr class="<%= p1.dificultate !== p2.dificultate ? 'diff-highlight' : '' %>">
+                <td class="rand-eticheta">Dificultate</td>
+                <td><%= p1.dificultate || 'N/A' %></td>
+                <td><%= p2.dificultate || 'N/A' %></td>
+            </tr>
+            <tr class="<%= p1.tip_montaj !== p2.tip_montaj ? 'diff-highlight' : '' %>">
+                <td class="rand-eticheta">Tip montaj</td>
+                <td><%= p1.tip_montaj || 'N/A' %></td>
+                <td><%= p2.tip_montaj || 'N/A' %></td>
+            </tr>
+            <tr class="<%= p1.garantie_luni !== p2.garantie_luni ? 'diff-highlight' : '' %>">
+                <td class="rand-eticheta">Garanție</td>
+                <td><%= p1.garantie_luni ? p1.garantie_luni+' luni' : 'N/A' %></td>
+                <td><%= p2.garantie_luni ? p2.garantie_luni+' luni' : 'N/A' %></td>
+            </tr>
+            <tr class="<%= p1.necesita_codare !== p2.necesita_codare ? 'diff-highlight' : '' %>">
+                <td class="rand-eticheta">Necesită codare</td>
+                <td><%= p1.necesita_codare ? 'Da' : 'Nu' %></td>
+                <td><%= p2.necesita_codare ? 'Da' : 'Nu' %></td>
+            </tr>
+            <tr>
+                <td class="rand-eticheta">Modele compatibile</td>
+                <td><%= p1.modele_compatibile || 'N/A' %></td>
+                <td><%= p2.modele_compatibile || 'N/A' %></td>
+            </tr>
+            <tr>
+                <td class="rand-eticheta">Data adăugării</td>
+                <td><%= p1.data_formatata %></td>
+                <td><%= p2.data_formatata %></td>
+            </tr>
+            <tr>
+                <td class="rand-eticheta">Descriere</td>
+                <td style="font-size:0.85rem"><%= p1.descriere ? p1.descriere.substring(0,200)+'…' : '' %></td>
+                <td style="font-size:0.85rem"><%= p2.descriere ? p2.descriere.substring(0,200)+'…' : '' %></td>
+            </tr>
+        </tbody>
+    </table>
+    <p class="text-muted small mt-2">
+        <i class="fa-solid fa-circle-info"></i> Celulele evidențiate indică diferențe între produse.
+    </p>
+    <% } %>
+</body>
+</html>

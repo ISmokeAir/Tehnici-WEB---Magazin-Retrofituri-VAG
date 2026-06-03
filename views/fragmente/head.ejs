@@ -1,3 +1,10 @@
+    <!-- Initializare tema inainte de randare (evita FOUC) -->
+    <script>
+        (function(){
+            var t = localStorage.getItem('tema') || 'light';
+            document.documentElement.setAttribute('data-tema', t);
+        })();
+    </script>
     <meta charset="UTF-8">
     <meta name="author" content="Licaret Matei">
     <meta name="keywords" content="retrofit vag, piese auto vw audi, cablaje retrofit, kituri complete, codari auto">

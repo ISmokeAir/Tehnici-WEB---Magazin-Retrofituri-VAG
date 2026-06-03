@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <%- include('../fragmente/head') %>
+    <title>Produse | Magazin Retrofituri VAG</title>
+    <link rel="stylesheet" href="/resurse/stiluri/produse.css">
+</head>
+
+<body id="sus">
+    <%- include('../fragmente/header') %>
+
+    <main>
+        <%
+        var produse          = locals.produse          || [];
+        var categorieFilter  = locals.categorieFilter  !== undefined ? locals.categorieFilter : null;
+        var minPret          = locals.minPret          !== undefined ? locals.minPret : 0;
+        var maxPret          = locals.maxPret          !== undefined ? locals.maxPret : 9999;
+        var categoriiProduse = locals.categoriiProduse || [];
+        var tipuriMontaj     = locals.tipuriMontaj     || [];
+        var dificultati      = locals.dificultati      || [];
+        var luniAdaugare     = locals.luniAdaugare     || [1,2,3,4,5,6,7,8,9,10,11,12];
+        var ofertaCurenta    = locals.ofertaCurenta    || null;
+
+        var LUNI_NUME = ['','Ianuarie','Februarie','Martie','Aprilie','Mai','Iunie',
+                         'Iulie','August','Septembrie','Octombrie','Noiembrie','Decembrie'];
+        %>
+
+        <h2>
+            <i class="fa-solid fa-box"></i>
+            <% if (categorieFilter) { %>
+                Produse – <%= categorieFilter.charAt(0).toUpperCase() + categorieFilter.slice(1) %>
+            <% } else { %>
+                Toate produsele
+            <% } %>
+        </h2>
+
+        <!-- ============================================================
+             [BONUS 12] Oferta curenta – banner cu countdown
+        ============================================================ -->
+        <% if (ofertaCurenta) { %>
+        <div class="oferta-banner" id="oferta-banner"
+             data-expira="<%= ofertaCurenta.data_finalizare %>"
+             data-categorie="<%= ofertaCurenta.categorie %>"
+             data-reducere="<%= ofertaCurenta.reducere %>">
+            <div>
+                <h3><i class="fa-solid fa-fire"></i>
+                    Ofertă specială: <strong>-<%= ofertaCurenta.reducere %>%</strong>
+                    la categoria <strong><%= ofertaCurenta.categorie.charAt(0).toUpperCase() + ofertaCurenta.categorie.slice(1) %></strong>
+                </h3>
+            </div>
+            <div>
+                <span class="small">Expiră în:</span>
+                <span class="oferta-timer" id="oferta-timer">--:--:--</span>
+            </div>
+        </div>
+        <% } %>
+
+        <!-- ================================================================
+             SECTIUNE FILTRE
+        ================================================================ -->
+        <section id="filtre-container" aria-label="Filtre și sortare">
+            <h3 class="filtre-titlu">
+                <i class="fa-solid fa-sliders"></i> Filtre
+            </h3>
+
+            <div class="row g-3">
+
+                <!-- FILTRU 1: text – cautare nume -->
+                <div class="col-12 col-sm-6 col-lg-4">
+                    <label for="filtru-text" class="form-label">
+                        <i class="fa-solid fa-magnifying-glass"></i> Caută după nume
+                    </label>
+                    <input type="text" class="form-control" id="filtru-text"
+                           placeholder="ex: CarPlay, Camera…">
+                    <div class="invalid-feedback">Textul nu poate fi format doar din cifre.</div>
+                </div>
+
+                <!-- FILTRU 2: range – pret maxim (min/max din BD – B1) -->
+                <div class="col-12 col-sm-6 col-lg-4">
+                    <label for="filtru-pret" class="form-label">
+                        <i class="fa-solid fa-tag"></i> Preț maxim
+                    </label>
+                    <div class="d-flex align-items-center gap-2">
+                        <span class="small text-muted range-min"><%= minPret %> lei</span>
+                        <input type="range" class="form-range" id="filtru-pret"
+                               min="<%= minPret %>" max="<%= maxPret %>"
+                               value="<%= maxPret %>" step="10">
+                        <span class="small text-muted range-max">
+                            <%= maxPret %> lei (<span id="val-pret"><%= maxPret %></span>)
+                        </span>
+                    </div>
+                </div>
+
+                <!-- FILTRU 3: datalist – tip montaj (valori din BD – B1) -->
+                <div class="col-12 col-sm-6 col-lg-4">
+                    <label for="filtru-montaj" class="form-label">
+                        <i class="fa-solid fa-screwdriver-wrench"></i> Tip montaj
+                    </label>
+                    <input type="text" class="form-control" id="filtru-montaj"
+                           list="lista-montaj" placeholder="Oricare">
+                    <datalist id="lista-montaj">
+                        <% for (const tm of tipuriMontaj) { %>
+                        <option value="<%= tm %>">
+                        <% } %>
+                    </datalist>
+                </div>
+
+                <!-- FILTRU 4: radio – dificultate (valori din BD – B1) -->
+                <div class="col-12 col-md-6 col-lg-5">
+                    <label class="form-label d-block">
+                        <i class="fa-solid fa-gauge-high"></i> Dificultate instalare
+                    </label>
+                    <div class="btn-group flex-wrap" role="group" aria-label="Filtrare dupa dificultate">
+                        <input type="radio" class="btn-check" name="dificultate"
+                               id="dif-toate" value="" checked autocomplete="off">
+                        <label class="btn btn-outline-primary" for="dif-toate">Toate</label>
+                        <% for (const dif of dificultati) { %>
+                        <input type="radio" class="btn-check" name="dificultate"
+                               id="dif-<%= dif.toLowerCase() %>" value="<%= dif %>" autocomplete="off">
+                        <label class="btn btn-outline-primary" for="dif-<%= dif.toLowerCase() %>">
+                            <% if (dif==='Usor') { %><i class="fa-solid fa-circle-check"></i>
+                            <% } else if (dif==='Mediu') { %><i class="fa-solid fa-circle-half-stroke"></i>
+                            <% } else { %><i class="fa-solid fa-triangle-exclamation"></i><% } %>
+                            <%= dif %>
+                        </label>
+                        <% } %>
+                    </div>
+                </div>
+
+                <!-- FILTRU 5: checkbox – discount -->
+                <div class="col-12 col-sm-6 col-lg-3 align-self-end">
+                    <div class="form-check form-switch">
+                        <input class="form-check-input" type="checkbox" id="filtru-discount" role="switch">
+                        <label class="form-check-label" for="filtru-discount">
+                            Afișează doar cu discount (preț &ge; 1000 lei)
+                        </label>
+                    </div>
+                </div>
+
+                <!-- FILTRU 6: textarea – cauta in descriere -->
+                <div class="col-12 col-sm-6 col-lg-4">
+                    <div class="form-floating">
+                        <textarea class="form-control" id="filtru-descriere"
+                                  placeholder="Caută în descriere" style="height:80px"></textarea>
+                        <label for="filtru-descriere">
+                            <i class="fa-solid fa-align-left"></i> Caută în descriere
+                        </label>
+                        <div class="invalid-feedback">Câmpul nu poate conține doar spații albe.</div>
+                    </div>
+                </div>
+
+                <!-- FILTRU 7: select simplu – categorie (din enum BD) -->
+                <div class="col-12 col-sm-6 col-lg-3">
+                    <label for="filtru-categorie" class="form-label">
+                        <i class="fa-solid fa-layer-group"></i> Categorie
+                    </label>
+                    <select class="form-select" id="filtru-categorie">
+                        <option value="">Oricare</option>
+                        <% for (const cat of categoriiProduse) { %>
+                        <option value="<%= cat %>"
+                            <%= categorieFilter === cat ? 'selected' : '' %>>
+                            <%= cat.charAt(0).toUpperCase() + cat.slice(1) %>
+                        </option>
+                        <% } %>
+                    </select>
+                </div>
+
+                <!-- FILTRU 8: select multiplu – luna adaugarii (luni distincte din BD – B1) -->
+                <div class="col-12 col-sm-6 col-lg-4">
+                    <label for="filtru-luni" class="form-label">
+                        <i class="fa-solid fa-calendar"></i> Luna adăugării
+                        <small class="text-muted">(Ctrl+click pt mai multe)</small>
+                    </label>
+                    <select class="form-select" id="filtru-luni" multiple size="5">
+                        <% for (const l of luniAdaugare) { %>
+                        <option value="<%= l %>" selected><%= LUNI_NUME[l] %></option>
+                        <% } %>
+                    </select>
+                </div>
+
+            </div><!-- /.row filtre -->
+
+            <!-- ============================================================
+                 [BONUS 8] Selectoare chei sortare
+            ============================================================ -->
+            <div class="row mt-3 g-2 align-items-end">
+                <div class="col-12 col-sm-6 col-lg-3">
+                    <label for="cheie-sort1" class="form-label small">
+                        <i class="fa-solid fa-sort"></i> Cheie sortare 1
+                    </label>
+                    <select class="form-select form-select-sm" id="cheie-sort1">
+                        <option value="pret">Preț</option>
+                        <option value="nr_modele">Nr. modele compatibile</option>
+                        <option value="garantie">Garanție (luni)</option>
+                        <option value="data">Data adăugării</option>
+                        <option value="nume">Nume</option>
+                    </select>
+                </div>
+                <div class="col-12 col-sm-6 col-lg-3">
+                    <label for="cheie-sort2" class="form-label small">
+                        <i class="fa-solid fa-sort"></i> Cheie sortare 2
+                    </label>
+                    <select class="form-select form-select-sm" id="cheie-sort2">
+                        <option value="nr_modele">Nr. modele compatibile</option>
+                        <option value="pret">Preț</option>
+                        <option value="garantie">Garanție (luni)</option>
+                        <option value="data">Data adăugării</option>
+                        <option value="nume">Nume</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Butoane actiuni -->
+            <div class="row mt-3 g-2 align-items-center">
+                <div class="col-auto">
+                    <button class="btn btn-primary" id="btn-filtrare">
+                        <i class="fa-solid fa-filter"></i>
+                        <span class="d-none d-sm-inline ms-1">Filtrează</span>
+                    </button>
+                </div>
+                <div class="col-auto">
+                    <button class="btn btn-primary" id="btn-sort-asc">
+                        <i class="fa-solid fa-arrow-up-wide-short"></i>
+                        <span class="d-none d-sm-inline ms-1">Sortare ↑</span>
+                    </button>
+                </div>
+                <div class="col-auto">
+                    <button class="btn btn-primary" id="btn-sort-desc">
+                        <i class="fa-solid fa-arrow-down-wide-short"></i>
+                        <span class="d-none d-sm-inline ms-1">Sortare ↓</span>
+                    </button>
+                </div>
+                <div class="col-auto">
+                    <button class="btn btn-secondary" id="btn-calcul">
+                        <i class="fa-solid fa-calculator"></i>
+                        <span class="d-none d-sm-inline ms-1">Calculează</span>
+                    </button>
+                </div>
+                <div class="col-auto">
+                    <button class="btn btn-outline-secondary" id="btn-resetare">
+                        <i class="fa-solid fa-rotate-left"></i>
+                        <span class="d-none d-sm-inline ms-1">Resetare</span>
+                    </button>
+                </div>
+                <!-- [BONUS 10b] Filtrare server-side cu fetch -->
+                <div class="col-auto">
+                    <button class="btn btn-outline-primary" id="btn-filtrare-server">
+                        <i class="fa-solid fa-server"></i>
+                        <span class="d-none d-sm-inline ms-1">Filtrare server</span>
+                    </button>
+                </div>
+                <div class="col-auto ms-auto">
+                    <span class="text-muted small">
+                        Afișate: <strong id="nr-afisate"><%= produse.length %></strong> produse
+                    </span>
+                </div>
+            </div>
+
+        </section><!-- /#filtre-container -->
+
+        <!-- ============================================================
+             [BONUS 5] Paginare – controale sus
+        ============================================================ -->
+        <div id="paginare-sus" class="paginare-container"></div>
+
+        <!-- ============================================================
+             LISTA PRODUSE
+        ============================================================ -->
+        <div id="lista-produse" class="produse-lista">
+
+            <!-- [BONUS 3] Mesaj cand nu exista produse dupa filtrare -->
+            <p class="produse-gol" id="mesaj-filtru-gol" style="display:none">
+                <i class="fa-solid fa-box-open"></i>
+                Nu există produse conform filtrării curente.
+            </p>
+
+            <% if (produse.length === 0) { %>
+            <p class="produse-gol">
+                <i class="fa-solid fa-box-open"></i>
+                Nu există produse în această categorie.
+            </p>
+            <% } %>
+
+            <% for (const produs of produse) { %>
+            <%
+            var pretOferta = null;
+            if (ofertaCurenta && ofertaCurenta.categorie === produs.categorie) {
+                pretOferta = produs.pret * (1 - ofertaCurenta.reducere / 100);
+            }
+            %>
+            <article
+                id="produs_<%= produs.id %>"
+                class="produs <%= produs.categorie %>"
+                data-id="<%= produs.id %>"
+                data-pret="<%= produs.pret %>"
+                data-dificultate="<%= produs.dificultate %>"
+                data-categorie="<%= produs.categorie %>"
+                data-nr-modele="<%= produs.nr_modele %>"
+                data-luna="<%= produs.luna %>"
+                data-discount="<%= produs.are_discount %>"
+                data-garantie="<%= produs.garantie_luni || 0 %>"
+                data-data="<%= produs.data_adaugare || '' %>"
+                data-nume="<%= produs.nume.replace(/"/g, '&quot;') %>">
+
+                <!-- [B14] Cel mai ieftin din categorie -->
+                <% if (produs.este_cel_mai_ieftin) { %>
+                <div class="badge-cel-mai-ieftin" title="Cel mai ieftin din categoria <%= produs.categorie %>">
+                    <i class="fa-solid fa-medal"></i> Cel mai ieftin
+                </div>
+                <% } %>
+
+                <!-- [B18] Badge NOU -->
+                <% if (produs.este_nou) { %>
+                <div class="badge-nou">NOU</div>
+                <% } %>
+
+                <!-- Discount badge -->
+                <% if (produs.are_discount) { %>
+                <div class="discount-badge" title="Reducere 10% la comenzi online">-10%</div>
+                <% } %>
+
+                <h3><%= produs.nume %></h3>
+
+                <!-- [BONUS 6] 3 butoane actiuni -->
+                <div class="produs-actiuni">
+                    <button class="btn-produs-actiune btn-pin"
+                            title="Păstrează produsul vizibil la filtrare"
+                            data-id="<%= produs.id %>">
+                        <i class="fa-solid fa-thumbtack"></i>
+                    </button>
+                    <button class="btn-produs-actiune btn-ascunde-temp"
+                            title="Ascunde temporar acest produs"
+                            data-id="<%= produs.id %>">
+                        <i class="fa-solid fa-eye-slash"></i>
+                    </button>
+                    <button class="btn-produs-actiune btn-sterge-sesiune"
+                            title="Ascunde pentru toată sesiunea (tab curent)"
+                            data-id="<%= produs.id %>">
+                        <i class="fa-solid fa-trash-can"></i>
+                    </button>
+                    <!-- [BONUS 20] Buton comparare -->
+                    <button class="btn-produs-actiune btn-compara"
+                            title="Adaugă la comparare"
+                            data-id="<%= produs.id %>"
+                            data-nume="<%= produs.nume.replace(/"/g, '&quot;') %>">
+                        <i class="fa-solid fa-scale-balanced"></i>
+                    </button>
+                </div>
+
+                <div class="produs-continut">
+                    <!-- Coloana 1: imagine + categorie + pret -->
+                    <div class="produs-coloana1">
+                        <img src="<%= produs.imagine %>"
+                             alt="<%= produs.nume %>"
+                             title="<%= produs.descriere ? produs.descriere.substring(0,100)+'…' : produs.nume %>"
+                             loading="lazy"
+                             class="produs-img">
+
+                        <p class="produs-categorie produs-categorie--<%= produs.categorie %>">
+                            <%= produs.categorie.charAt(0).toUpperCase() + produs.categorie.slice(1) %>
+                        </p>
+
+                        <p class="produs-pret">
+                            <% if (pretOferta !== null) { %>
+                                <span class="pret-oferta-vechi"><%= produs.pret.toFixed(2) %> lei</span>
+                                <span class="pret-oferta-nou"><%= pretOferta.toFixed(2) %> lei</span>
+                                <small style="color:#c0392b;font-size:0.7rem">-<%= ofertaCurenta.reducere %>% ofertă</small>
+                            <% } else if (produs.are_discount) { %>
+                                <span class="pret-vechi"><%= produs.pret.toFixed(2) %> lei</span>
+                                <span class="pret-nou"><%= (produs.pret * 0.9).toFixed(2) %> lei</span>
+                            <% } else { %>
+                                <span><%= produs.pret.toFixed(2) %> lei</span>
+                            <% } %>
+                        </p>
+
+                        <a href="/produs/<%= produs.id %>" class="btn btn-sm btn-primary mt-2">
+                            <i class="fa-solid fa-eye"></i>
+                            <span class="d-none d-md-inline ms-1">Detalii complete</span>
+                        </a>
+                    </div>
+
+                    <!-- Coloana 2: specificatii + descriere -->
+                    <div class="produs-coloana2">
+                        <details>
+                            <summary>Specificații</summary>
+                            <ul class="specs-list">
+                                <li><strong>Dificultate:</strong> <em><%= produs.dificultate || 'N/A' %></em></li>
+                                <li><strong>Modele compatibile:</strong>
+                                    <em class="produs-modele"><%= produs.modele_compatibile || 'N/A' %></em>
+                                </li>
+                                <li><strong>Garanție:</strong>
+                                    <em><%= produs.garantie_luni ? produs.garantie_luni + ' luni' : 'N/A' %></em>
+                                </li>
+                                <li><strong>Data adăugării:</strong>
+                                    <time datetime="<%= produs.data_adaugare || '' %>">
+                                        <em><%= produs.data_formatata %></em>
+                                    </time>
+                                </li>
+                                <li><strong>Necesită codare:</strong>
+                                    <em><%= produs.necesita_codare ? 'Da' : 'Nu' %></em>
+                                </li>
+                            </ul>
+                        </details>
+                        <p class="produs-descriere">
+                            <%= produs.descriere ? produs.descriere.substring(0,180)+(produs.descriere.length>180?'…':'') : '' %>
+                        </p>
+                        <p class="produs-montaj visually-hidden"><%= produs.tip_montaj || '' %></p>
+                    </div>
+                </div>
+            </article>
+            <% } %>
+
+        </div><!-- /#lista-produse -->
+
+        <!-- [BONUS 5] Paginare – controale jos -->
+        <div id="paginare-jos" class="paginare-container"></div>
+
+        <!-- ============================================================
+             [BONUS 11] Modal box
+        ============================================================ -->
+        <div id="modal-produs" class="modal-produs-overlay" aria-hidden="true">
+            <div class="modal-produs-box" role="dialog" aria-label="Detalii produs">
+                <button class="modal-produs-close" id="modal-close" aria-label="Închide">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+                <div id="modal-continut"></div>
+            </div>
+        </div>
+
+        <!-- ============================================================
+             [BONUS 20] Container comparare
+        ============================================================ -->
+        <div id="container-comparare" aria-live="polite">
+            <h4><i class="fa-solid fa-scale-balanced"></i> Comparare produse</h4>
+            <div id="comparare-lista"></div>
+            <button class="btn btn-primary btn-sm" id="btn-afiseaza-comparare" style="display:none">
+                <i class="fa-solid fa-table-columns"></i> Afișează comparare
+            </button>
+        </div>
+
+    </main>
+
+    <%- include('../fragmente/footer') %>
+
+    <script>
+        const PRET_MIN = <%= minPret %>;
+        const PRET_MAX = <%= maxPret %>;
+        const OFERTA_CURENTA = <%- JSON.stringify(ofertaCurenta) %>;
+    </script>
+    <script src="/resurse/scripturi/produse.js"></script>
+</body>
+</html>

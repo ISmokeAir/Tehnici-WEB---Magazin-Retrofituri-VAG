@@ -1,0 +1,60 @@
+<%
+var set = locals.set || { id:0, nume:'Set', descriere:'', produse:[], sumaPret:0, reducereProc:0, pretSet:0 };
+%><!DOCTYPE html>
+<html lang="ro">
+<head>
+    <%- include('../fragmente/head') %>
+    <title><%= set.nume %> | Magazin Retrofituri VAG</title>
+    <link rel="stylesheet" href="/resurse/stiluri/produse.css">
+</head>
+<body id="sus">
+    <%- include('../fragmente/header') %>
+    <main>
+        <nav aria-label="breadcrumb" class="mb-3">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="/">Acasă</a></li>
+                <li class="breadcrumb-item"><a href="/seturi">Seturi</a></li>
+                <li class="breadcrumb-item active"><%= set.nume %></li>
+            </ol>
+        </nav>
+
+        <article class="produs-detalii">
+            <h2><i class="fa-solid fa-layer-group"></i> <%= set.nume %></h2>
+            <p><%= set.descriere %></p>
+
+            <div class="set-pret-bloc mb-4">
+                <span class="set-pret-vechi"><%= set.sumaPret.toFixed(2) %> lei</span>
+                <span class="set-reducere">-<%= set.reducereProc %>%</span>
+                <span class="set-pret-nou"><%= set.pretSet.toFixed(2) %> lei</span>
+                <small class="text-muted ms-2">
+                    Reducere <%= set.reducereProc %>% pentru un set de <%= set.produse.length %> produse
+                </small>
+            </div>
+
+            <h3>Produse incluse în set</h3>
+            <div class="produse-lista">
+            <% for (const p of set.produse) { %>
+                <article class="produs" id="produs_<%= p.id %>">
+                    <h3><%= p.nume %></h3>
+                    <div class="produs-continut">
+                        <div class="produs-coloana1">
+                            <img src="<%= p.imagine %>" alt="<%= p.nume %>" class="produs-img">
+                            <p class="produs-pret"><%= p.pret.toFixed(2) %> lei</p>
+                            <a href="/produs/<%= p.id %>" class="btn btn-sm btn-primary mt-2">
+                                <i class="fa-solid fa-eye"></i> Detalii
+                            </a>
+                        </div>
+                        <div class="produs-coloana2">
+                            <p class="produs-descriere">
+                                <%= p.descriere ? p.descriere.substring(0, 160) + '…' : '' %>
+                            </p>
+                        </div>
+                    </div>
+                </article>
+            <% } %>
+            </div>
+        </article>
+    </main>
+    <%- include('../fragmente/footer') %>
+</body>
+</html>

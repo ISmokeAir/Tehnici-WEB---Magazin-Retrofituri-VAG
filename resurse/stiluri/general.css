@@ -156,10 +156,49 @@ footer {
     .grid-layout {
         display: block; 
     }
-    .grid-layout > section { 
-        margin-bottom: var(--grid-gap); 
+    .grid-layout > section {
+        margin-bottom: var(--grid-gap);
     }
 }
+
+/* ================================================================
+   TEMA DARK – suprascrie variabilele de culoare definite pe body
+================================================================ */
+[data-tema="dark"] body {
+    --color-bg:             #1a2035;
+    --color-text:           #e8eaf0;
+    --color-surface:        #242d45;
+    --color-border:         #3d4f6e;
+    --color-shadow:         rgba(0, 0, 0, 0.4);
+    --color-highlight-light: rgba(15, 188, 249, 0.1);
+    --color-accent-light:   rgba(255, 63, 52, 0.08);
+    --color-c1:             rgba(15, 188, 249, 0.2);
+
+    background-color: var(--color-bg);
+    color: var(--color-text);
+}
+
+/* Asigura tranzitia lina la schimbarea temei */
+body {
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+header, footer, .grid-layout > section,
+.produs, .produs-detalii, #filtre-container {
+    transition: background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Buton tema: dimensionare corespunzatoare in header */
+.tema-container {
+    display: flex;
+    align-items: center;
+}
+.tema-container .form-check-input {
+    width: 2.5em;
+    height: 1.4em;
+    cursor: pointer;
+}
+.tema-container label { cursor: pointer; padding-left: 0.4rem; font-size: 1.1rem; }
 
 /* --- 4. Tabel --- */
 .tabel-wrapper {
@@ -588,6 +627,329 @@ a:active {
     .reflexie-clone { display: none; }
     .text-scrolling-container { animation: none; }
 }
+
+/* ================================================================
+   [BONUS 2] TEME SUPLIMENTARE: sport + retro
+================================================================ */
+[data-tema="sport"] body {
+    --color-bg:              #0a0f1e;
+    --color-text:            #e0e8ff;
+    --color-surface:         #0d1b2a;
+    --color-highlight:       #ff3f34;
+    --color-accent:          #0fbcf9;
+    --color-border:          #1e3a5f;
+    --color-shadow:          rgba(0, 0, 0, 0.6);
+    --color-grad:            #ff3f34;
+    --color-highlight-light: rgba(255, 63, 52, 0.12);
+    --color-accent-light:    rgba(15, 188, 249, 0.08);
+    --color-c1:              rgba(255, 63, 52, 0.25);
+    --color-visited:         #a29bfe;
+    background-color: var(--color-bg);
+    color: var(--color-text);
+}
+
+[data-tema="retro"] body {
+    --color-bg:              #f5e6c8;
+    --color-text:            #3d2b1f;
+    --color-surface:         #faf3e0;
+    --color-highlight:       #c0392b;
+    --color-accent:          #e67e22;
+    --color-border:          #c4a882;
+    --color-shadow:          rgba(61, 43, 31, 0.12);
+    --color-grad:            #e67e22;
+    --color-highlight-light: rgba(192, 57, 43, 0.1);
+    --color-accent-light:    rgba(230, 126, 34, 0.08);
+    --color-c1:              rgba(192, 57, 43, 0.2);
+    --color-visited:         #8e44ad;
+    background-color: var(--color-bg);
+    color: var(--color-text);
+}
+
+/* Selector tema in header */
+.tema-select {
+    width: auto;
+    min-width: 110px;
+    font-size: 0.85rem;
+    cursor: pointer;
+    background-color: var(--color-surface);
+    color: var(--color-text);
+    border-color: var(--color-border);
+}
+
+/* ================================================================
+   [BONUS 19] ORAR overlay
+================================================================ */
+.btn-orar-header {
+    background: transparent;
+    border: 1px solid var(--color-border);
+    border-radius: 8px;
+    color: var(--color-text);
+    padding: 0.35rem 0.7rem;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s;
+}
+.btn-orar-header:hover {
+    background: var(--color-highlight);
+    color: #fff;
+    border-color: var(--color-highlight);
+}
+
+.orar-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.45);
+    z-index: 8000;
+    justify-content: center;
+    align-items: center;
+}
+.orar-overlay.activ { display: flex; }
+
+.orar-box {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: 16px;
+    padding: 1.5rem 2rem;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+    position: relative;
+    max-width: 420px;
+    width: 90%;
+}
+
+.orar-close {
+    position: absolute;
+    top: 0.75rem;
+    right: 0.75rem;
+    background: transparent;
+    border: none;
+    font-size: 1.2rem;
+    cursor: pointer;
+    color: var(--color-text);
+    opacity: 0.7;
+}
+.orar-close:hover { opacity: 1; }
+
+.orar-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+    margin: 0.75rem 0;
+}
+.orar-table th, .orar-table td {
+    padding: 0.4rem 0.6rem;
+    border: 1px solid var(--color-border);
+    text-align: center;
+    background: transparent;
+}
+.orar-table th { background: var(--color-highlight-light); font-weight: 600; }
+.orar-table .orar-zi-curenta td { background: var(--color-highlight-light); font-weight: 700; }
+
+.orar-status {
+    text-align: center;
+    font-weight: 600;
+    margin-top: 0.5rem;
+    padding: 0.4rem;
+    border-radius: 8px;
+}
+.orar-status.deschis { background: rgba(39,174,96,0.15); color: #27ae60; }
+.orar-status.inchis  { background: rgba(255,63,52,0.12); color: #ff3f34; }
+
+/* ================================================================
+   [BONUS 20] Container comparare produse (pozitie fixa)
+================================================================ */
+#container-comparare {
+    display: none;
+    position: fixed;
+    bottom: 80px;
+    left: 16px;
+    background: var(--color-surface);
+    border: 2px solid var(--color-highlight);
+    border-radius: 14px;
+    padding: 0.9rem 1.1rem;
+    box-shadow: 0 6px 24px rgba(0,0,0,0.25);
+    z-index: 7000;
+    min-width: 220px;
+    max-width: 280px;
+}
+#container-comparare.activ { display: block; }
+
+#container-comparare h4 {
+    font-size: 0.9rem;
+    margin-bottom: 0.5rem;
+    color: var(--color-highlight);
+}
+
+.comparare-produs-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.4rem;
+    font-size: 0.82rem;
+    padding: 0.2rem 0;
+    border-bottom: 1px solid var(--color-border);
+}
+.comparare-produs-item:last-of-type { border-bottom: none; }
+
+.btn-sterge-comparare {
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    color: var(--color-accent);
+    font-size: 0.9rem;
+    padding: 0;
+    line-height: 1;
+}
+
+#btn-afiseaza-comparare {
+    width: 100%;
+    margin-top: 0.5rem;
+}
+
+/* Produs dezactivat pentru comparare */
+.btn-compara[disabled] {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+/* ================================================================
+   Seturi stiluri (B17)
+================================================================ */
+.seturi-lista {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    margin-bottom: 2rem;
+}
+
+.set-card {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: 12px;
+    padding: 1.5rem;
+    box-shadow: 0 2px 8px var(--color-shadow);
+}
+.set-card h3 a {
+    color: var(--color-highlight);
+    text-decoration: none;
+}
+.set-card h3 a:hover { text-decoration: underline; }
+
+.set-descriere { color: var(--color-text); opacity: 0.8; margin-bottom: 1rem; }
+
+.set-produse-lista {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-bottom: 1rem;
+}
+.set-produs-link {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: var(--color-highlight-light);
+    border: 1px solid var(--color-border);
+    border-radius: 8px;
+    padding: 0.3rem 0.6rem;
+    text-decoration: none;
+    color: var(--color-text);
+    font-size: 0.85rem;
+    transition: background 0.2s;
+}
+.set-produs-link:hover { background: var(--color-highlight); color: #fff; }
+
+.set-produs-img {
+    width: 36px;
+    height: 36px;
+    object-fit: cover;
+    border-radius: 4px;
+    margin: 0;
+    min-width: 36px;
+    max-width: 36px;
+    display: inline-block;
+}
+
+.set-pret-bloc {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 0.5rem;
+}
+.set-pret-vechi {
+    text-decoration: line-through;
+    opacity: 0.5;
+    font-size: 0.95rem;
+}
+.set-reducere {
+    background: var(--color-accent);
+    color: #fff;
+    font-size: 0.75rem;
+    font-weight: 700;
+    padding: 0.15rem 0.5rem;
+    border-radius: 20px;
+}
+.set-pret-nou {
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: #27ae60;
+}
+
+/* ================================================================
+   Produse noi pe homepage (B18)
+================================================================ */
+.produse-noi-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-top: 1rem;
+}
+.produs-nou-card {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: 10px;
+    padding: 0.75rem;
+    flex: 0 0 calc(33.333% - 0.7rem);
+    min-width: 160px;
+    text-align: center;
+    box-shadow: 0 2px 6px var(--color-shadow);
+}
+.produs-nou-card img {
+    width: 100%; height: 80px; object-fit: cover;
+    border-radius: 6px; margin: 0 0 0.5rem 0;
+    max-width: 100%; min-width: unset; display: block;
+}
+.produs-nou-card a { color: var(--color-text); text-decoration: none; font-weight: 600; font-size: 0.85rem; }
+.produs-nou-card a:hover { color: var(--color-highlight); }
+
+@media (max-width: 768px) {
+    .produs-nou-card { flex: 0 0 calc(50% - 0.5rem); }
+}
+
+/* ================================================================
+   Oferta curenta pe homepage (B12)
+================================================================ */
+.oferta-banner {
+    background: linear-gradient(135deg, var(--color-accent), var(--color-highlight));
+    color: #fff;
+    border-radius: 12px;
+    padding: 1rem 1.5rem;
+    margin-bottom: 1rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem;
+}
+.oferta-banner h3 { color: #fff; margin: 0; font-size: 1.1rem; }
+.oferta-timer { font-size: 1.4rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+.oferta-timer.urgent { color: #ffeb3b; animation: blink-urgent 0.5s step-end infinite; }
+@keyframes blink-urgent { 0%,100%{opacity:1} 50%{opacity:0.3} }
+
+/* Pret redus oferta in pagina produse (B12) */
+.pret-oferta-vechi { text-decoration: line-through; opacity: 0.5; font-size: 0.8rem; display: block; }
+.pret-oferta-nou   { color: #c0392b; font-size: 1.05rem; font-weight: 700; }
 
 /* --- Sectiune galerie pozitie in pagina principala --- */
 .sectiune-galerie { margin: var(--grid-gap) 0; }
